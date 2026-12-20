@@ -332,3 +332,36 @@ body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
 #external.monochrome.mini #embed{position:absolute;top:100%;left:0;width:var(--mono-width,min(940px,94vw))}
 #external.monochrome.mini #embed iframe{height:var(--mono-height,640px)}
 #external.monochrome.mini #resetWindow{display:none}
+
+/* Creator and repository links stay accessible while audio is playing. */
+.brandGroup,.githubLinks,.githubLinks a{display:flex;align-items:center}
+.brandGroup{gap:16px;white-space:nowrap}
+.githubLinks{background:#0d1029c9;border:1px solid var(--line);border-radius:10px;padding:2px;gap:1px}
+.githubLinks a{justify-content:center;gap:7px;min-height:32px;padding:0 10px;border-radius:7px;text-decoration:none;color:var(--paper);font-size:12px}
+.githubLinks a:hover,.githubLinks a:focus-visible{background:#d4c8ff26}
+.githubLinks a:last-child{color:#ffe4aa;background:#ffdc8510}
+.githubLinks a:last-child:hover{background:#ffdc852b}
+.githubLinks svg{width:17px;height:17px}
+@media(max-width:1030px){
+  .brandGroup{gap:10px}
+  .githubLinks a:first-child span{display:none}
+  .githubLinks a{padding:0 8px}
+}
+@media(max-width:800px){
+  .githubLinks a:last-child span{display:none}
+  .githubLinks a{width:32px;padding:0}
+}
+@media(max-width:370px) and (min-height:541px){
+  .brandGroup{gap:6px}
+  .brandGroup .logo{font-size:0}
+  .logo img{margin-right:0}
+}
+@media(max-width:560px) and (max-height:540px){
+  header{grid-template-columns:auto 1fr auto;gap:4px}
+  .brandGroup .logo{display:none}
+  header nav{justify-self:center;padding-inline:0}
+  #room{min-width:0;gap:4px;font-size:11px;padding:0 2px}
+  nav button:not(#room){min-width:24px}
+  .tools button{min-width:28px}
+  .githubLinks a{width:28px}
+}
