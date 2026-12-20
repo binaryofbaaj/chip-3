@@ -5,8 +5,12 @@ function startAnalysis(opening=false){
   if(location.protocol==='file:'&&!tracks[index].imported)return;
   try{
     audioContext??=new AudioContext();
-    if(opening&&audioContext.state!=='running'){
-      document.addEventListener('pointerdown',()=>{if(!music.paused)startAnalysis()},{once:true});
+    // Connecting a media element to a suspended context cuts off native sound.
+    // Keep the bundled track's precomputed visualizer until the context runs.
+    if(audioContext.state!=='running'){
+      if(!opening)audioContext.resume().then(()=>{
+        if(audioContext.state==='running'&&!music.paused)startAnalysis()
+      }).catch(()=>notice('Audio effects unavailable'))
       return
     }
     if(!analyser){
@@ -16,7 +20,6 @@ function startAnalysis(opening=false){
       audioContext.createMediaElementSource(music).connect(a);
       a.connect(audioContext.destination);analyser=a
     }
-    if(audioContext.state!=='running')audioContext.resume().catch(()=>notice('Press Play again to enable audio'))
   }catch{notice('Audio analysis unavailable in this browser')}
 }
 function levels(){

@@ -122,7 +122,7 @@ function progress(){
 }
 // Use the same logical track for both encodings and old saved playlists.
 const openingM4a='music/deserve-you.m4a',openingMp3='music/deserve-you.mp3';
-let alternateSource='',requestedPlay=false;
+let alternateSource='',requestedPlay=false,waitingForGesture=false;
 function retryEncoding(){
   if(!alternateSource)return false;
   const next=alternateSource;
@@ -132,21 +132,33 @@ function retryEncoding(){
   if(resume)play(true);
   return true
 }
+function playbackFailed(){
+  requestedPlay=waitingForGesture=false;
+  button($('play'),'play','Play');
+  $('startHint').textContent='↻ Retry audio';
+  $('startHint').hidden=false;
+  notice('Could not load '+tracks[index].title+'. Check the connection and retry.')
+}
 function play(opening=false){
+  if(music.error&&!opening)loadTrack(index,false);
+  waitingForGesture=false;
   requestedPlay=true;
-  // Start native playback first. A suspended Web Audio context must not silence autoplay.
-  if(!opening)startAnalysis();
   const current=music,src=current.src;
-  current.play().then(()=>{
+  // Request native playback in the click handler before doing any audio analysis.
+  const started=current.play();
+  if(!opening)startAnalysis();
+  started.then(()=>{
     if(opening&&current===music&&src===music.src&&!music.paused)startAnalysis(true)
   }).catch(err=>{
     if(current!==music||src!==music.src||err.name==='AbortError')return;
-    button($('play'),'play','Play');
     if(err.name==='NotAllowedError'){
       requestedPlay=false;
-      $('startHint').textContent=tracks[index].src===openingM4a?'▶ Play Deserve You':'▶ Press play';
-      $('startHint').hidden=false
-    }else if(!retryEncoding())notice('Cannot play this track. Check the audio file or connection.')
+      waitingForGesture=tracks[index].src===openingM4a;
+      button($('play'),'play','Play');
+      $('startHint').textContent=waitingForGesture?'▶ Play Deserve You':'▶ Press play';
+      $('startHint').hidden=false;
+      if(waitingForGesture)notice('Autoplay blocked. Tap the scene or press Space to play.')
+    }else if(!retryEncoding())playbackFailed()
   })
 }
 function loadTrack(i,start=true,previous=tracks[index]){
@@ -161,7 +173,7 @@ function loadTrack(i,start=true,previous=tracks[index]){
   }
   index=nextIndex;
   $('title').textContent=tracks[index].title;$('artist').textContent=tracks[index].artist||'chip-3';
-  requestedPlay=start;
+  waitingForGesture=false;requestedPlay=start;
   $('startHint').hidden=true;
   const song=tracks[index];
   const hosted=location.protocol==='https:'&&!localStation;
@@ -172,17 +184,14 @@ function loadTrack(i,start=true,previous=tracks[index]){
 }
 function toggle(){music.paused?play():music.pause()}
 function bindAudio(){
-music.onplay=()=>{$('startHint').hidden=true;button($('play'),'pause','Pause')};
+music.onplay=()=>{waitingForGesture=false;$('startHint').hidden=true;button($('play'),'pause','Pause')};
 music.onpause=()=>{
-  if(!music.error)requestedPlay=false;
+  if(music.paused&&!music.error)requestedPlay=false;
   button($('play'),'play','Play')
 };
 music.onerror=()=>{
   if(!music.error||music.error.code===1)return;
-  if(!retryEncoding()){
-    button($('play'),'play','Play');
-    notice('Unable to load '+tracks[index].title+'. Check the audio file or connection.')
-  }
+  if(!retryEncoding())playbackFailed()
 };
 music.onended=()=>loadTrack(index+1);
 music.ontimeupdate=progress;
@@ -208,6 +217,13 @@ $('mute').onclick=()=>{
 };
 volume.oninput();loadTrack(0,false);
 $('startHint').onclick=()=>play();
+// A trusted scene click also works on touchscreens. Leave transport, links
+// and dialogs to their own handlers, and never restart a deliberate pause.
+document.addEventListener('click',e=>{
+  if(!waitingForGesture||!e.isTrusted||!music.paused||!$('external').hidden)return;
+  if(e.target.closest('.transport,.audio,#actions,input,a,dialog,#external'))return;
+  play()
+});
 play(true);
 function chooseRoom(i){
   scene=(i+rooms.length)%rooms.length;

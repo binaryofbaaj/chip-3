@@ -35,8 +35,12 @@ terminal open while listening. Press **Control+C** to stop the server.
 ## Music and playlists
 
 Every visit starts with **Deserve You** by Justin Bieber selected. The player
-tries to play on page load. The hosted site uses MP3 first and falls back to M4A if needed. If the browser blocks autoplay, press
-**Play**. The four instrumentals follow in order — Midnight Cocoa, Last
+tries to play on page load. The hosted site uses MP3 first and falls back
+to M4A if needed. If your browser blocks autoplay, tap the scene, press
+**Space** or select **Play Deserve You**. In Brave, open the site controls
+beside the address bar and choose **Site settings → Autoplay → Allow**
+for the hosted site, then reload. **Retry audio** means the file failed
+to load or play. The four instrumentals follow in order — Midnight Cocoa, Last
 Train Home, Still Water and Paper Lanterns.
 
 - **Add files** — Drop audio files onto the page or choose **+ Add music →
