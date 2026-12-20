@@ -24,7 +24,11 @@ header,.clock,.player{z-index:3}
 #companions canvas{width:64px}
 #session,#stats{text-align:center}
 #remaining{font-size:21px;padding:18px 0;color:var(--lilac)}
-#buddy,#treat{position:fixed;z-index:2;top:0;left:0}
+/* Keep the companion above the player, lyrics, stream and notices. */
+#petLayer{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+#petLayer[popover]{width:100%;height:100%;margin:0;padding:0;border:0;background:transparent}
+#buddy,#treat{position:absolute;top:0;left:0}
+#petLayer:not([popover]) #buddy{pointer-events:auto}
 #buddy{touch-action:none;cursor:grab;background:none;transition:none;user-select:none;will-change:transform}
 #buddy:active{cursor:grabbing}
 #sprite{width:clamp(54px,5.8vw,84px);filter:drop-shadow(0 3px 2px #130a3438)}
@@ -107,7 +111,7 @@ dialog,dialog#hub{width:min(410px,calc(100vw - 26px));padding:var(--gutter);max-
 body:has(#external.monochrome:not(.mini):not([hidden])) .clock{visibility:hidden}
 
 /* Leave the live scenery visible around the lyrics and player. */
-body.reading .clock,body.reading #buddy,body.reading #treat{visibility:hidden}
+body.reading .clock{visibility:hidden}
 #words{
   --verse-face:ui-rounded,"Hiragino Maru Gothic ProN","Avenir Next",system-ui,sans-serif;
   --verse-inset:clamp(32px,5vw,54px);

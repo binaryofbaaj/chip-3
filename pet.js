@@ -3,7 +3,7 @@ const pets=[
   ['Sora','Fox','#ffab61','#c55448'],
   ['Bean','Bunny','#fff5f5','#e4b9d3']
 ];
-const buddy=$('buddy'),treat=$('treat');
+const petLayer=$('petLayer'),buddy=$('buddy'),treat=$('treat');
 let kind=readPref('pet',0),visible=readPref('visible',true);
 let px=innerWidth*.19,py=innerHeight*.67,tx=px,ty=py,dir=1,drag=null;
 let mode='roam',waitUntil=performance.now()+2300,heartUntil=0,lastStep=0,moving=false;
@@ -73,11 +73,23 @@ function toss(x,y){
   behave('snack');target(x,y);
   treat.style.left=tx+'px';treat.style.top=ty+'px'
 }
+// Native dialogs sit above every z-index. Keep the pet in the browser's
+// top layer while a dialog is open, with input reserved for the dialog.
+function syncPetLayer(){
+  if(!petLayer.showPopover)return;
+  if(visible&&(hub.open||modal.open)){
+    if(!petLayer.popover){
+      petLayer.popover='manual';
+      petLayer.showPopover()
+    }
+  }else if(petLayer.popover)petLayer.removeAttribute('popover')
+}
 function petLoop(ms){
   requestAnimationFrame(petLoop);
   if(!visible||ms-lastStep<33)return;
   const dt=Math.min(.075,(ms-lastStep)/1000);lastStep=ms;
-  if(!drag&&!hub.open&&!modal.open){
+  syncPetLayer();
+  if(!drag){
     if(mode==='roam'&&ms>waitUntil&&!moving&&!reduced.matches){
       target(Math.random()*innerWidth,Math.random()*innerHeight);
       waitUntil=ms+2300
@@ -95,10 +107,15 @@ function petLoop(ms){
   }
   const nap=mode==='nap'||(mode==='roam'&&!moving&&waitUntil-ms>4650);
   sprite($('sprite'),kind,reduced.matches?1:ms/1000,moving&&!drag&&!nap,nap,ms<heartUntil);
+  // Let controls receive clicks as the pet walks across them.
+  const crossing=moving&&!drag&&document.elementsFromPoint(px,py).some(el=>
+    el.closest('button:not(#buddy),input,a,iframe,.resizeEdge,#streamBar'));
+  buddy.style.pointerEvents=crossing?'none':'';
   buddy.style.transform='translate3d('+round(px)+'px,'+round(py)+'px,0) translate(-50%,-50%) scaleX('+dir+')'
 }
 function syncPet(){
   buddy.hidden=!visible;
+  syncPetLayer();
   if(!visible){treat.hidden=true;behave('roam')}
   buddy.setAttribute('aria-label','Pet '+pets[kind][0]);
   $('visibility').textContent=visible?'Hide companion':'Show companion';

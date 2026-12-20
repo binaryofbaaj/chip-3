@@ -7,7 +7,7 @@
 <title>chip-3 — Lo-fi radio</title>
 <link rel="icon" href="cat.svg">
 <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="studio.css?v=5">
+<link rel="stylesheet" href="studio.css?v=6">
 <script defer src="themes.js"></script>
 <script defer src="levels.js?v=3"></script>
 <script defer src="sound.js"></script>
@@ -16,7 +16,7 @@
 <script defer src="player.js?v=4"></script>
 <script defer src="library.js"></script>
 <script defer src="focus.js"></script>
-<script defer src="pet.js"></script>
+<script defer src="pet.js?v=2"></script>
 <script defer src="lyrics.js"></script>
 </head>
 <body>
@@ -51,8 +51,10 @@
   </div>
 </header>
 <main>
-  <button id="buddy" aria-label="Pet Mochi" title="Pet me or drag me"><canvas id="sprite" width="32" height="30"></canvas></button>
-  <span id="treat" hidden aria-hidden="true">✦</span>
+  <div id="petLayer">
+    <button id="buddy" aria-label="Pet Mochi" title="Pet me or drag me"><canvas id="sprite" width="32" height="30"></canvas></button>
+    <span id="treat" hidden aria-hidden="true">✦</span>
+  </div>
   <div class="clock">
     <span id="stage" hidden></span>
     <canvas width="29" height="7" id="digits" role="img" aria-label="Local time"></canvas>
