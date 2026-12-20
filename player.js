@@ -214,7 +214,10 @@ function chooseRoom(i){
   const palette=worlds[scene-10];
   document.body.style.setProperty('--lilac',palette?.[4]||'#c7b2ff');
   document.body.style.setProperty('--ink',palette?.[5]||'#0c0d22');
-  $('room').innerHTML=icon(['snow','rain','star','aurora','sun','sun','sun','study','study','study'][scene]||'star')+rooms[scene];paint()
+  const sceneIcon=icon(['snow','rain','star','aurora','sun','sun','sun','study','study','study'][scene]||'star');
+  $('room').innerHTML=sceneIcon+rooms[scene];
+  $('lyricScene').innerHTML=sceneIcon;
+  paint()
 }
 $('forward').onclick=()=>chooseRoom(scene+1);
 $('back').onclick=()=>chooseRoom(scene-1);

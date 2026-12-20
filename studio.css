@@ -106,82 +106,73 @@ dialog,dialog#hub{width:min(410px,calc(100vw - 26px));padding:var(--gutter);max-
 #external.monochrome:not(.mini) iframe{height:min(72dvh,calc(100dvh - var(--head-edge) - 110px))}
 body:has(#external.monochrome:not(.mini):not([hidden])) .clock{visibility:hidden}
 
-/* Lyrics take over the space between the header and transport. */
+/* Leave the live scenery visible around the lyrics and player. */
 body.reading .clock,body.reading #buddy,body.reading #treat{visibility:hidden}
-body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
 #words{
   --verse-face:ui-rounded,"Hiragino Maru Gothic ProN","Avenir Next",system-ui,sans-serif;
+  --verse-inset:clamp(32px,5vw,54px);
   position:fixed;z-index:3;left:50%;transform:translateX(-50%);
   top:calc(var(--head-edge) + 16px);bottom:calc(var(--bar-edge) + 18px);
-  width:min(1040px,92vw);display:flex;flex-direction:column;overflow:hidden;
-  background:#251c4d;border-radius:24px;color:#fff5ed;font-family:var(--verse-face);
-  box-shadow:0 16px 50px #0a061640;isolation:isolate
-}
-.evening,.evening::after,.skyline{position:absolute;inset:0;width:100%;height:100%}
-.evening{pointer-events:none;z-index:-1;overflow:hidden}
-.evening::after{content:"";background:linear-gradient(90deg,#171137f5 0%,#241642cf 39%,#301d5878 57%,transparent 73%),linear-gradient(#14133791,transparent 21%,transparent 74%,#26163463)}
-.listener{position:absolute;bottom:0;right:0;width:43%;height:87%}
-.evening i{position:absolute;width:13px;height:7px;top:-7%;left:91%;border-radius:90% 12% 90% 15%;background:linear-gradient(115deg,#fff4db,#ff89b8);animation:petal 12s linear infinite;filter:drop-shadow(0 0 6px #ffb3c87a)}
-.evening i:nth-of-type(2){left:85%;animation-delay:-6s;animation-duration:16s}
-.evening i:nth-of-type(3){left:101%;animation-delay:-4s;animation-duration:10s}
-.evening i:nth-of-type(4){left:72%;animation-delay:-9s;width:8px}
-.evening i:nth-of-type(5){left:63%;animation-delay:-3s;width:10px}
-.evening i:nth-of-type(6){left:96%;animation-delay:-10s;animation-duration:14s}
-@keyframes petal{
-  0%{transform:rotate(-40deg)}
-  33%{transform:translate(-8vw,0) rotate(120deg) scaleY(.45)}
-  66%{transform:translate(-4vw,0) rotate(210deg)}
-  100%{top:106%;transform:translate(-15vw,0) rotate(345deg) scaleY(.6)}
+  width:min(760px,92vw);display:flex;flex-direction:column;overflow:hidden;
+  background:color-mix(in srgb,var(--ink) 83%,transparent);
+  backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 12px 45px #06061a60
 }
 .wordTools{
   display:flex;align-items:center;gap:8px;flex-shrink:0;
-  padding:clamp(12px,2dvh,22px) 2.6% 6px 4.6%;font-size:14px;font-weight:600
+  padding:10px 14px 10px 22px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--ink) 50%,transparent);font-size:13px
 }
-.lyricTitle{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
-.lyricTitle b{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.02em}
-.lyricTitle b::before{content:"✦";color:#ffd4b6;text-shadow:0 0 12px #ff9297}
-#wordSource{color:#e2d7ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:12px}
-.wordTools button{padding:6px 14px;flex-shrink:0;border-radius:22px;background:#180e3d82;backdrop-filter:blur(10px)}
-.wordTools button:hover,.wordTools button:focus-visible{background:#fbe1fc;color:#392758}
-#closeWords{padding:3px}
+.lyricTitle,.lyricTitle b{display:flex;align-items:center;gap:10px}
+.lyricTitle{min-width:0;margin-right:auto}
+.lyricTitle b{font-size:16px}
+#lyricScene{color:var(--lilac)}
+#wordSource{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.wordTools button{flex-shrink:0;color:var(--lilac)}
+.wordTools button:where(:not(#closeWords)){display:block;padding:5px 12px;border:1px solid var(--line)}
+.wordTools button:is(:hover,:focus-visible){background:var(--lilac);color:var(--ink)}
+.wordTools button:disabled{opacity:.6;cursor:wait}
 #verses{
-  position:relative;flex:1;min-height:0;width:62%;overflow:auto;scrollbar-width:none;
-  overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 15% 82%,transparent)
+  position:relative;flex:1;min-height:0;overflow:auto;scrollbar-width:none;
+  overscroll-behavior:contain;scroll-padding-block:16%;outline-offset:-4px
 }
-#verses:has(button)::before,#verses:has(button)::after{content:"";display:block;height:var(--verse-space,40%)}
+#verses:has(button){mask-image:linear-gradient(transparent,#000 15% 82%,transparent)}
+#verses:has(button)::before,#verses:has(button)::after{content:"";display:block;height:var(--verse-space,44%)}
 #verses:has(button)::after{height:58%}
 #verses button,#verses p{
   display:block;text-align:left;width:100%;overflow-wrap:anywhere;white-space:pre-line;
-  font:750 clamp(23px,min(3.4vw,4.55dvh),42px)/1.24 var(--verse-face);
-  color:#e9dffc;letter-spacing:-.025em;text-wrap:pretty;
-  padding:clamp(11px,1.9dvh,22px) 4% clamp(11px,1.9dvh,22px) 7.5%
+  font:750 clamp(22px,min(4.5vw,4.55dvh),40px)/1.26 var(--verse-face);
+  color:var(--paper);letter-spacing:-.02em;text-wrap:pretty;
+  padding:clamp(9px,1.6dvh,18px) var(--verse-inset)
 }
-#verses button{background:none;opacity:.59;transition:opacity .35s,color .35s}
+#verses button{position:relative;background:none;opacity:.65;outline-offset:-4px;transition:opacity .35s,color .35s}
 #verses button span{display:block;transform:scale(.9);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-#verses button:is(:hover,:focus-visible){opacity:.94;color:#ffe0ed}
-#verses button[aria-current]{opacity:1;color:#fff2e2;text-shadow:0 2px 7px #38214c80,0 0 24px #ff957ca8}
-#verses button[aria-current] span{transform:scale(1)}
-#verses p{font-size:clamp(18px,2.35vw,30px);line-height:1.45;padding-block:12dvh;margin:0;color:#fff2e2}
-@media(max-width:700px){
-  #words{border-radius:18px}
-  #wordSource{display:none}
-  .lyricTitle b{font-size:16px;gap:6px}
-  .wordTools{padding:10px 10px 4px 16px}
-  .wordTools button{min-height:32px}
-  #verses{width:80%}
-  #verses button,#verses p{font-size:clamp(20px,4.6vw,27px);padding-left:6%;padding-right:8%}
-  .listener{width:60%;right:-9%}
-  .evening::after{background:linear-gradient(90deg,#21183ee8 0%,#2e1b53b5 54%,#331c4b0d 100%),linear-gradient(#2315447a,transparent 70%,#1b123866)}
+#verses button:is(:hover,:focus-visible){opacity:1}
+#verses button[aria-current]{
+  opacity:1;color:color-mix(in srgb,var(--lilac) 48%,white);
+  text-shadow:0 1px 3px var(--ink),0 0 22px color-mix(in srgb,var(--lilac) 32%,transparent)
 }
-@media(max-width:450px){
-  #verses{width:86%}
-  .listener{width:72%;right:-14%}
-  .skyline{width:125%;left:-25%}
-  #verses button,#verses p{text-shadow:0 1px 6px #1e0e39}
-  .evening::after{background:linear-gradient(90deg,#211439ed,#281747b8 65%,#25184047),linear-gradient(#2516447a,transparent 40%,#120a3455)}
+#verses button[aria-current] span{transform:scale(1)}
+/* A small pixel star echoes the stars in the scenery. */
+#verses button[aria-current]::before{
+  content:"";position:absolute;top:50%;left:calc(var(--verse-inset) / 2);
+  width:4px;height:4px;transform:translate(-50%,-50%);color:var(--lilac);
+  background:currentColor;box-shadow:0 -4px,4px 0,0 4px,-4px 0
+}
+#verses:has(p){display:flex;flex-direction:column}
+#verses p{margin:auto 0;padding-block:1em;font-size:clamp(18px,3vw,28px);line-height:1.5}
+@media(max-width:620px){
+  #words{top:calc(var(--head-edge) + 12px);bottom:calc(var(--bar-edge) + 12px)}
+  #wordSource{display:none}
+  .wordTools{padding:8px 8px 8px 14px;gap:5px;font-size:12px}
+  .wordTools button{padding:4px 8px}
+  .lyricTitle b{font-size:14px;gap:6px}
+  #lyricScene svg{width:18px;height:18px}
+}
+@media(max-width:400px){
+  .wordTools button span{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .evening i{display:none}
   #verses button,#verses button span{transition:none}
 }
 @media(max-width:760px){
@@ -192,8 +183,6 @@ body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
  .player{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}
  #actions{grid-row:4;gap:4px}
  #actions button{font-size:12px;padding:3px 7px}
- .wordTools{gap:5px;font-size:11px}
- .wordTools button{padding:4px 7px}
 }
 @media(max-width:620px) and (max-height:730px) and (min-height:541px){
  #stage{font-size:10px;padding:3px 8px 5px}
@@ -204,13 +193,13 @@ body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
  #actions{padding-top:2px;gap:4px}
  #actions button{min-height:26px;font-size:11px;padding:2px 6px}
  #words{gap:0;top:calc(var(--head-edge) + 3px);bottom:calc(var(--bar-edge) + 6px)}
+ .wordTools{padding-block:4px}
  .wordTools button{min-height:27px;padding:3px 6px}
- #verses button{font-size:20px}
+ #verses button{font-size:20px;padding-block:6px}
 }
 @media(max-width:400px){
  .tools{gap:0}.logo{font-size:15px}.logo img{width:26px;margin-right:4px}
  #actions button{padding-inline:4px;font-size:11px}
- .wordTools{font-size:10px;gap:4px}
 }
 @media(max-width:375px) and (max-height:540px){
  #expand{display:none}

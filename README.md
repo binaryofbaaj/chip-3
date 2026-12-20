@@ -60,9 +60,10 @@ Train Home, Still Water and Paper Lanterns.
 
 ## Lyrics
 
-Press **L** for the illustrated lyric view. Select a timed line to seek to
-it. Scrolling temporarily pauses automatic centering. Press **Escape** to
-return to the scene.
+Press **L** to read lyrics over the current scene. The panel follows the
+player theme, even when you switch scenes mid-song. Select a timed line to
+seek to it. Scrolling temporarily pauses automatic centering. Press
+**Escape** to close the lyrics.
 
 Use **Import .lrc** with a local file containing `[mm:ss.xx]` timestamps.
 **Find lyrics** searches [LRCLIB](https://lrclib.net/) with the song title
