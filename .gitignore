@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.pem
+__pycache__/
+*.pyc
+studio/render
+# Only the four original, rendered instrumentals belong in the repository.
+/music/*
+!/music/0.mp3
+!/music/1.mp3
+!/music/2.mp3
+!/music/3.mp3

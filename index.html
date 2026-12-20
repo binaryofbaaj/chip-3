@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d28">
+<title>chip-3 — Lo-fi radio</title>
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="themes.js"></script>
+<script defer src="levels.js"></script>
+<script>
+  // Keep the optional personal recording and its waveform out of hosted builds.
+  if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
+    document.write('<script defer src="music/opening.js"><\/script>');
+  }
+</script>
+<script defer src="sound.js"></script>
+<script defer src="rooms.js"></script>
+<script defer src="scenery.js"></script>
+<script defer src="player.js"></script>
+<script defer src="library.js"></script>
+<script defer src="focus.js"></script>
+<script defer src="pet.js"></script>
+<script defer src="lyrics.js"></script>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header>
+  <div class="logo"><img src="cat.svg" alt="">chip<span>-3</span></div>
+  <nav aria-label="Scenes">
+    <button data-icon="left" id="back" aria-label="Previous scene"></button>
+    <button id="room" aria-haspopup="dialog" title="Choose scene"></button>
+    <button data-icon="right" id="forward" aria-label="Next scene"></button>
+  </nav>
+  <div class="tools">
+    <button data-icon="wave" id="react" aria-pressed="true" aria-label="Music effects"></button>
+    <button data-icon="terminal" id="terminal" aria-pressed="false" aria-label="ASCII mode"></button>
+    <button data-icon="timer" id="timer" aria-label="Sleep timer"></button>
+    <button data-icon="keys" id="keys" aria-label="Keyboard shortcuts"></button>
+    <button data-icon="expand" id="expand" aria-label="Full screen"></button>
+  </div>
+</header>
+<main>
+  <button id="buddy" aria-label="Pet Mochi" title="Pet me or drag me"><canvas id="sprite" width="32" height="30"></canvas></button>
+  <span id="treat" hidden aria-hidden="true">✦</span>
+  <div class="clock">
+    <span id="stage" hidden></span>
+    <canvas width="29" height="7" id="digits" role="img" aria-label="Local time"></canvas>
+    <time id="date"></time>
+    <div class="dock">
+      <button id="quick" hidden></button>
+      <button id="study" title="Study with me"></button>
+      <button id="themes" title="Themes" aria-label="Themes"></button>
+      <button id="pets" title="Pet companion" aria-label="Pet companion"></button>
+    </div>
+  </div>
+  <section id="words" aria-label="Lyrics" hidden>
+    <div class="evening" aria-hidden="true">
+      <svg class="skyline" viewBox="0 0 1000 500" preserveAspectRatio="xMaxYMid slice">
+        <defs>
+          <linearGradient id="skyPaint" x2="0" y2="1">
+            <stop stop-color="#19174f"/><stop offset=".33" stop-color="#6d62bd"/><stop offset=".57" stop-color="#e78cae"/><stop offset=".72" stop-color="#ffc698"/><stop offset="1" stop-color="#6559aa"/>
+          </linearGradient>
+          <radialGradient id="sunPaint">
+            <stop stop-color="#fffdd1"/><stop offset=".38" stop-color="#ffdb90" stop-opacity=".72"/><stop offset="1" stop-color="#ff9585" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="cloudPaint" x2="0" y2="1">
+            <stop stop-color="#9976c3"/><stop offset=".84" stop-color="#ff9eaa"/><stop offset="1" stop-color="#ffdebd"/>
+          </linearGradient>
+          <linearGradient id="trailPaint"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff7eb"/></linearGradient>
+          <path id="twinkle" d="M0-9Q.8 0 6 0Q0 .5 0 9Q-.8 0-6 0Q0-.5 0-9" fill="#fff5dc"/>
+          <path id="cloud" d="M0 0Q16-10 56-7Q90-21 119-19Q126-44 172-43C178-60 218-69 241-55Q275-58 284-28Q319-35 338-15Q400-12 418-8Q273 5 0 0" fill="url(#cloudPaint)"/>
+        </defs>
+        <path fill="url(#skyPaint)" d="M0 0h1000v500H0z"/>
+        <circle cx="662" cy="326" r="211" fill="url(#sunPaint)"/>
+        <circle cx="662" cy="326" r="36" fill="#fff5cc"/>
+        <g opacity=".82">
+          <use href="#cloud" transform="translate(795 242) scale(1.18 1.6)"/>
+          <use href="#cloud" transform="translate(412 249) scale(.74 .6)"/>
+          <use href="#cloud" transform="translate(330 286) scale(.87 .4)"/>
+          <use href="#cloud" transform="translate(687 308) scale(.7 .33)"/>
+        </g>
+        <path fill="#ffe6d5" opacity=".65" d="m475 267 185-4-61 4zm154-50 87-5-38 4zm69 68 188-6-75 5zm-119 30 195-5-43 5zm189-123 136-8-72 6z"/>
+        <g fill="#fff1f4">
+          <circle cx="714" cy="70" r="1.4"/><circle cx="744" cy="83" r="1"/><circle cx="890" cy="45" r="1.6"/>
+          <circle cx="511" cy="67" r="2"/><circle cx="921" cy="99" r="1.8"/><circle cx="668" cy="145" r="1.4"/>
+          <circle cx="578" cy="108" r="1.4"/><circle cx="844" cy="75" r="1"/><circle cx="460" cy="142" r="1.8"/>
+          <use href="#twinkle" x="631" y="95"/><use href="#twinkle" x="943" y="136"/><use href="#twinkle" x="787" y="64"/>
+        </g>
+        <g transform="translate(718 126) rotate(-27)">
+          <path d="M-5 0 300-2 300 2z" fill="#ffeaff" opacity=".32"/>
+          <path d="M0 0 184-1 190 0 0 2Z" fill="#fff8de"/>
+          <circle r="4" fill="#fff7d8"/><circle r="9" fill="#fff7d8" opacity=".25"/>
+        </g>
+        <path fill="#a16b9e" d="m0 348 250 9 145-16 58 17 69-12 72 10 35-9 57 12 109-13 84 8 122-27v174H0z"/>
+        <path fill="#5b518e" d="M0 401h500v-32h48v13h10v-8h10v-6h15v18h32v-14h9v9h14v-26h25v24h14v-5h20v12h55v-30h18v18h230v130H0z"/>
+        <path fill="#ffcb95" d="M643 363h5v3h-5zm9 0h5v3h-5zm0 7h5v3h-5zm-74 8h3v4h-3zm110 1h4v3h-4z"/>
+        <g fill="none" stroke="#453967">
+          <path stroke-width="6" d="M608 307v149M592 322h31"/>
+          <path stroke-width="1.6" d="M-4 110Q525 333 599 322Q758 359 1000 258M-4 125Q521 345 616 322Q761 370 1000 280"/>
+        </g>
+        <path stroke="#282345" stroke-width="10" d="M0 405h1000M0 465h1000m-460-60v95m160-95v95m180-95v95"/>
+      </svg>
+      <svg class="listener" viewBox="0 0 440 460" preserveAspectRatio="xMaxYMax meet">
+        <defs>
+          <linearGradient id="hairPaint" x1=".2" y1="0" x2=".9" y2="1">
+            <stop stop-color="#523568"/><stop offset=".46" stop-color="#262044"/><stop offset="1" stop-color="#100f2d"/>
+          </linearGradient>
+          <linearGradient id="facePaint" x2="1" y2=".6">
+            <stop stop-color="#ffe4c3"/><stop offset=".46" stop-color="#f9b0a9"/><stop offset="1" stop-color="#b65c88"/>
+          </linearGradient>
+          <linearGradient id="coatPaint" x2=".9" y2=".4">
+            <stop stop-color="#8066ac"/><stop offset=".28" stop-color="#493f81"/><stop offset="1" stop-color="#26234f"/>
+          </linearGradient>
+        </defs>
+        <!-- Hair, drawn in tapering locks that pick up the sunset at the edges. -->
+        <path fill="url(#hairPaint)" d="M141 172C121 68 218 19 291 59C358 93 323 204 411 220Q373 217 355 199C397 258 447 223 474 203C443 244 407 261 369 238Q397 291 459 286Q422 311 374 283Q415 345 451 331L457 439L167 383Q141 316 189 217Z"/>
+        <path fill="#3d2c60" d="M307 107Q324 247 449 254Q367 268 324 191Q373 303 445 305Q331 338 307 107"/>
+        <path fill="none" stroke="#a776af" stroke-width="2" d="M300 79C376 128 344 232 455 199M313 120C383 309 427 227 470 248M320 156Q355 312 452 316"/>
+        <!-- Profile and neck -->
+        <path fill="url(#facePaint)" stroke="#753550" stroke-width="2" d="M144 132Q127 166 132 191L115 213Q113 216 128 220L126 230L131 235L128 240Q132 244 134 258Q136 271 151 271L183 268Q192 296 176 321L274 316Q232 281 248 226L271 146Z"/>
+        <path fill="#b4567b" d="M151 271Q201 261 213 231L225 262Q201 266 186 296L183 268Z"/>
+        <path fill="#77384f" d="M125 230Q137 232 148 228Q138 235 130 234Z"/>
+        <path fill="none" stroke="#fff1cd" stroke-width="3" d="M132 182L132 191L115 213Q113 216 126 220M130 242Q134 245 135 259Q137 271 151 271"/>
+        <path fill="#39203d" d="M174 192Q149 199 132 181L139 192L131 189Q148 205 174 192"/>
+        <path fill="none" stroke="#7c3c54" stroke-width="2" d="M141 171Q150 165 164 171M142 198l-4 3m8-2-2 4"/>
+        <path fill="#ee7a94" opacity=".48" d="m146 215 5-8-2 9zm7 0 6-10-2 9zm7-1 6-9-3 8z"/>
+        <!-- Fringe and side locks -->
+        <path fill="url(#hairPaint)" d="M109 177Q103 82 182 53Q204 40 238 46Q209 29 179 34Q205 23 253 47C323 56 352 128 332 231L302 281L228 232Q207 194 202 156Q186 220 218 261Q179 230 186 160Q164 189 162 223Q154 185 178 129Q164 153 139 163L163 115Q148 142 113 160L134 124Q117 141 109 177"/>
+        <path fill="#79518b" d="M129 112Q154 64 211 64Q173 72 165 88L175 75Q151 90 129 112M153 120Q187 76 212 77L196 85L209 82Q179 92 153 120"/>
+        <path fill="none" stroke="#ffcfac" stroke-width="3" d="M109 176Q103 82 182 53Q204 40 238 46"/>
+        <path fill="none" stroke="#e792a8" stroke-width="1.7" d="M184 53Q92 80 97 160M195 134Q167 219 208 263M144 98Q117 127 97 133"/>
+        <!-- Headphones -->
+        <path fill="none" stroke="#191833" stroke-width="18" d="M175 56C262 13 297 90 270 190"/>
+        <path fill="none" stroke="#a689c9" stroke-width="10" d="M175 56C262 13 297 90 270 190"/>
+        <path fill="none" stroke="#ffdbca" stroke-width="3" d="M170 55C259 8 297 93 275 178"/>
+        <g transform="rotate(13 254 201)">
+          <rect x="247" y="130" width="24" height="58" rx="8" fill="#53436d"/>
+          <ellipse cx="245" cy="201" rx="40" ry="51" fill="#191833"/>
+          <ellipse cx="256" cy="201" rx="37" ry="48" fill="#ba8eb7"/>
+          <ellipse cx="260" cy="202" rx="32" ry="43" fill="#473963"/>
+          <ellipse cx="260" cy="202" rx="26" ry="36" fill="#292649" stroke="#edb3c0" stroke-width="2"/>
+          <path fill="#ffddcd" d="M260 186Q260 202 272 202Q260 202 260 218Q260 202 248 202Q260 202 260 186"/>
+        </g>
+        <path fill="url(#coatPaint)" d="M81 460Q94 355 155 332L146 309L232 276Q287 287 328 326L382 460Z"/>
+        <path fill="#262346" d="M107 460Q119 339 200 352Q269 362 295 460L290 461Q247 383 206 379Q148 358 107 460M305 364L394 460H345Z"/>
+        <path fill="#c26186" d="M157 334L134 299Q190 303 249 267L283 288C343 300 381 281 446 255L448 305Q364 338 278 313Q235 347 157 334"/>
+        <path fill="#ffafa8" d="M134 299Q190 303 249 267L253 274Q197 311 142 312M277 291Q349 309 448 255L447 267Q356 318 277 291"/>
+        <path fill="#793257" d="M147 321Q221 326 260 285L247 310Q303 294 347 315Q233 306 220 343Q196 336 157 334"/>
+        <path fill="none" stroke="#ffc09e" stroke-width="4" d="M82 460Q94 355 155 332L134 299"/>
+        <path fill="none" stroke="#d5a4bf" stroke-width="2" d="M245 244C206 303 278 347 227 390Q203 415 213 468"/>
+      </svg>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="wordTools">
+      <span class="lyricTitle"><b>Lyrics</b><span id="wordSource"></span></span>
+      <button id="lookup" title="Send the artist and song title to LRCLIB">Find lyrics</button>
+      <button id="importLrc">Import .lrc</button>
+      <input type="file" id="lrcFile" accept=".lrc,.txt,text/plain" hidden>
+      <button id="closeWords" data-icon="close" aria-label="Close lyrics"></button>
+    </div>
+    <div id="verses" tabindex="0"></div>
+  </section>
+  <section class="player" aria-label="Music player">
+
+    <div class="playing">
+      <canvas width="36" height="36" id="album" aria-hidden="true"></canvas>
+      <div aria-live="polite"><strong id="title"></strong><span id="artist"></span></div>
+    </div>
+    <div class="transport">
+      <button data-icon="prev" id="prev" aria-label="Previous track"></button>
+      <button data-icon="play" id="play" aria-label="Play"></button>
+      <button data-icon="next" id="next" aria-label="Next track"></button>
+    </div>
+    <div class="audio">
+      <button data-icon="volume" id="mute" aria-label="Mute"></button>
+      <input aria-label="Volume" type="range" id="volume" max="1" step=".01" value=".7">
+      <button data-icon="list" id="playlist" aria-label="Playlist"></button>
+    </div>
+    <div class="timeline">
+      <span id="position">0:00</span>
+      <input aria-label="Seek" type="range" id="seek" value="0" step=".1">
+      <span id="duration"></span>
+    </div>
+    <div id="actions">
+      <button id="lyrics" aria-controls="words" aria-expanded="false" title="Lyrics (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H10l-5 4v-4H3zM7 9h4v3H7zm7 0h3v3h-3z"/></svg>Lyrics</button>
+      <button hidden id="startHint">▶ Press play</button>
+      <button id="add" aria-haspopup="dialog"><span aria-hidden="true">+</span> Add music</button>
+    </div>
+    <audio id="music" preload="auto"></audio>
+  </section>
+  <section id="external" hidden aria-label="Streaming player">
+    <div class="streambar" id="streamBar">
+      <span id="provider"></span>
+      <span class="windowGrip" aria-hidden="true"></span>
+      <button type="button" id="resetWindow" hidden data-icon="resetPanel" aria-label="Reset size and position"></button>
+      <button type="button" id="monoHome" hidden data-icon="home" aria-label="Monochrome home"></button>
+      <button id="shrink" hidden data-icon="collapsePanel" aria-label="Minimize"></button>
+      <button id="swap" data-icon="linkMusic" aria-label="Change music link"></button>
+      <button id="return" data-icon="close" aria-label="Close player and return to chip-3"></button>
+    </div>
+    <div id="streamStatus" role="status"></div>
+    <div id="embed"></div>
+  </section>
+  <input type="file" hidden multiple accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" id="files">
+</main>
+<dialog aria-labelledby="heading">
+  <div class="dialog-head"><h2 id="heading"></h2><button id="close" aria-label="Close" data-icon="close"></button></div>
+  <div id="options"></div>
+  <section id="musicMenu" hidden>
+    <button type="button" id="newList">+ Add playlist</button>
+    <div id="savedLists"></div>
+    <button type="button" id="station" hidden>Return to all songs</button>
+    <form id="composer" hidden>
+      <label for="listName">Playlist name</label>
+      <input id="listName" maxlength="48" required placeholder="Late night study">
+      <div class="listModes">
+        <button type="button" id="fileMode">Songs</button>
+        <button type="button" id="urlMode">Playlist link</button>
+      </div>
+      <div id="songChoices">
+        <button type="button" id="pickSongs">Choose audio files</button>
+        <input type="file" hidden multiple id="listFiles" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg,.opus,.aac">
+        <small id="selection"></small>
+        <details><summary>Pick from all songs</summary><div id="picks"></div></details>
+      </div>
+      <input id="playlistURL" type="url" aria-label="Playlist link" placeholder="Paste a playlist URL" hidden>
+      <small id="saveInfo"></small>
+      <div class="listModes">
+        <button type="button" id="cancelList">Cancel</button>
+        <button id="saveList" type="submit">Save playlist</button>
+      </div>
+    </form>
+    <small role="status" id="saveStatus"></small>
+  </section>
+  <form id="sources" hidden>
+    <div id="monoChoice">
+      <button type="button" id="monoOpen">Open Monochrome</button>
+      <small id="monoCaption">Browse and listen in a panel inside chip-3.</small>
+    </div>
+    <label for="link">Paste a Monochrome, Spotify or YouTube Music link</label>
+    <input id="link" type="url" placeholder="Paste a song or playlist URL" required>
+    <button type="submit">Open inside chip-3</button>
+    <p>Streaming uses the service’s own controls. Music effects only work with local audio.</p>
+    <p role="alert" id="problem"></p>
+    <div id="localChoice"><button type="button" id="browse">Choose audio files</button>
+    <p>Files you choose or drop here are saved in this browser for future visits.</p>
+    <details id="myFiles"><summary>Saved audio</summary><div id="fileRows"></div></details></div>
+    <details id="moreSources"><summary>Other services and music folder</summary>
+    <section id="collection">
+      <b>Local music folder</b>
+      <p>Save audio files you can use in <b>SnowfallFM/music/Monochrome</b>, then refresh the playlist.</p>
+      <button type="button" id="scan">Refresh playlist</button>
+      <small id="collectionStatus" role="status"></small>
+    </section>
+    <p class="browseServices"><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a></p>
+    </details>
+  </form>
+</dialog>
+<dialog id="hub" aria-labelledby="hubTitle">
+  <div class="dialog-head"><h2 id="hubTitle"></h2><button id="dismiss" aria-label="Close" data-icon="close"></button></div>
+  <section id="studyPanel" hidden>
+    <form id="plan">
+      <label for="goal">What are you working on?</label>
+      <input id="goal" maxlength="42" placeholder="e.g. Finish chapter three">
+      <div class="presets">
+        <button type="button" data-min="25,5">25 / 5</button>
+        <button type="button" data-min="50,10">50 / 10</button>
+        <button type="button" data-min="90,15">90 / 15</button>
+      </div>
+      <div class="pair">
+        <label>Focus · min<input id="work" type="number" min="1" max="99" required value="25"></label>
+        <label>Break · min<input id="rest" type="number" min="1" max="60" required value="5"></label>
+      </div>
+      <button class="primary" type="submit">Start focus</button>
+    </form>
+    <div id="session" hidden>
+      <strong id="task"></strong><div id="remaining"></div>
+      <button class="primary" id="resume"></button>
+      <div class="pair"><button id="skip"></button><button id="end">End session</button></div>
+    </div>
+    <p id="stats"></p>
+  </section>
+  <section id="themePanel" hidden></section>
+  <section id="petPanel" hidden>
+    <div id="companions"></div>
+    <div class="pair"><button id="feed">Give treat</button><button id="call">Come here</button></div>
+    <div class="pair"><button id="follow">Follow me</button><button id="nap">Nap</button></div>
+    <button class="primary" id="visibility"></button>
+    <p>Drag your pet, tap for hearts, or double-click the scenery to toss a treat.</p>
+  </section>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
