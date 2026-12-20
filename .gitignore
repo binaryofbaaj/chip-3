@@ -5,8 +5,9 @@
 __pycache__/
 *.pyc
 studio/render
-# Only the four original, rendered instrumentals belong in the repository.
+# Publish only the five selected tracks.
 /music/*
+!/music/deserve-you.m4a
 !/music/0.mp3
 !/music/1.mp3
 !/music/2.mp3

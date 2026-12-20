@@ -35,14 +35,13 @@ function button(el,name,label){
 }
 document.querySelectorAll('[data-icon]').forEach(el=>button(el,el.dataset.icon,el.getAttribute('aria-label')));
 const allSongs=[
+  {title:'Deserve You',artist:'Justin Bieber',seconds:187,src:'music/deserve-you.m4a'},
   {title:'Midnight Cocoa',bpm:76,seconds:129,src:'music/0.mp3'},
   {title:'Last Train Home',bpm:84,seconds:117,src:'music/1.mp3'},
   {title:'Still Water',bpm:68,seconds:144,src:'music/2.mp3'},
   {title:'Paper Lanterns',bpm:81,seconds:121,src:'music/3.mp3'}
 ];
-// Reserve level 0 for the optional opener to keep saved playlist IDs stable.
-allSongs.forEach((song,i)=>song.levelId=i+1);
-if(globalThis.chipOpening)allSongs.unshift(globalThis.chipOpening);
+allSongs.forEach((song,i)=>song.levelId=i);
 const localStation=['localhost','127.0.0.1'].includes(location.hostname);
 let tracks=allSongs,queueName='';
 let music=$('music');

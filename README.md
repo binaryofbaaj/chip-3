@@ -34,8 +34,10 @@ terminal open while listening. Press **Control+C** to stop the server.
 
 ## Music and playlists
 
-The included playlist starts with **Midnight Cocoa**, followed by **Last Train
-Home**, **Still Water** and **Paper Lanterns**.
+Every visit starts with **Deserve You** by Justin Bieber selected. The player
+attempts audible playback on page load. If the browser blocks autoplay, press
+**Play**. The four instrumentals follow in order — Midnight Cocoa, Last
+Train Home, Still Water and Paper Lanterns.
 
 - **Add files** — Drop audio files onto the page or choose **+ Add music →
   Choose audio files**. Manage browser copies under **Saved audio**. Supported
@@ -91,10 +93,9 @@ Instrumentals display an instrumental indicator.
   or storage limits can make saved items unavailable. Keep original files.
 - The player reads imported audio locally. Streaming connects your browser
   to the chosen service. Lyric lookup sends search metadata to LRCLIB.
-  The optional personal opening track can trigger a lookup when you open
-  its lyrics. Local playback and imported LRC files work offline.
-- The Git ignore rules exclude personal music under `music/` except the four
-  numbered MP3s. Review staged files before publishing. Do not place private
+  Opening lyrics for Deserve You triggers a lookup. Local playback and imported LRC files work offline.
+- The Git ignore rules exclude personal music under `music/` except the opener
+  and four numbered MP3s. Review staged files before publishing. Do not place private
   material in tracked files or use personal recordings to replace those MP3s.
 
 ## GitHub Pages
@@ -105,9 +106,8 @@ The repository root contains a static website. No build step is required.
 2. Open **Settings → Pages** and choose **Deploy from a branch**.
 3. Select **main** and **/ (root)**, save and use the site URL shown by GitHub.
 
-GitHub Pages serves the four bundled tracks. Browser imports and saved
-playlists work on the hosted site. The Python folder scanner and optional
-personal opening track are local features. See the
+GitHub Pages serves all five bundled tracks. Browser imports and saved
+playlists work on the hosted site. The Python folder scanner runs locally. See the
 [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Source guide

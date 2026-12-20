@@ -10,12 +10,6 @@
 <link rel="stylesheet" href="studio.css">
 <script defer src="themes.js"></script>
 <script defer src="levels.js"></script>
-<script>
-  // Keep the optional personal recording and its waveform out of hosted builds.
-  if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
-    document.write('<script defer src="music/opening.js"><\/script>');
-  }
-</script>
 <script defer src="sound.js"></script>
 <script defer src="rooms.js"></script>
 <script defer src="scenery.js"></script>

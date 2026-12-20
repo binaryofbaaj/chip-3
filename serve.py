@@ -36,12 +36,6 @@ class Station(SimpleHTTPRequestHandler):
 
     def send_head(self):
         name = unquote(urlsplit(self.path).path.lstrip('/')) or 'index.html'
-        if name == 'music/opening.js':
-            if (ROOT/name).is_file() and (ROOT/'music/deserve-you.m4a').is_file():
-                return super().send_head()
-            self.send_response(204)
-            self.end_headers()
-            return None
         if name == 'collection.json':
             records = []
             for key, path in library_files().items():
