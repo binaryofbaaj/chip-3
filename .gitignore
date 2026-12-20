@@ -11,3 +11,23 @@ studio/render
 !/music/1.mp3
 !/music/2.mp3
 !/music/3.mp3
+
+# Local credentials and editor settings
+.ssh/
+.aws/
+.npmrc
+.netrc
+.venv/
+.vscode/
+.idea/
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa
+id_ed25519
+credentials*.json
+service-account*.json
+secrets.*
+*.log

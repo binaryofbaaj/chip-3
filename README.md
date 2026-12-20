@@ -1,185 +1,127 @@
 # chip-3
 
-A browser-based lo-fi player with animated landscapes, a focus timer, pixel
-companions, synchronized lyrics and locally saved playlists.
+A lo-fi music player for studying. Pick an animated landscape, start a focus
+timer and let the light, weather and water move with the music.
 
-## GitHub Pages
+**Four original instrumentals** · **15 scenes** · **Synced lyrics** · **Three pixel pets**
 
-The repository root is a static site. Push the main branch, then in GitHub
-open **Settings → Pages → Build and deployment**. Select **Deploy from a
-branch**, choose **main** and **/ (root)** and save. Use the URL shown by
-GitHub after deployment. No build step or Python runtime is required.
+## Quick start
 
-The public player starts with Midnight Cocoa. It includes four original
-instrumentals and plays uploaded files in the visitor's browser. The local
-music folder scanner and personal opening track are excluded. Browser
-playlists and settings are specific to the site address and do not transfer
-from localhost. Third-party players and lyrics require internet access.
-The repository ignores personal files inside music/. Keep that rule when
-adding recordings you do not intend to distribute.
+Open `index.html` in a modern browser for offline listening. Press **Space**
+or click **Play** if the browser blocks autoplay.
 
-## Start on macOS
-
-Double-click **Start FM.command**, or run the following commands in Terminal.
+For the local music folder and streaming panels, run the following command
+from the project directory with Python 3 installed.
 
 ```sh
-cd ~/Desktop/SnowfallFM  # or the path to your clone
 python3 serve.py
 ```
 
-If an older server is running, stop it with Control+C before restarting.
-The original Mac installation uses a private opening track when
-music/opening.js and music/deserve-you.m4a are present. Fresh clones start
-with the four included tracks. If your
-browser blocks audible autoplay, click Play. When the song finishes, the
-four original instrumentals follow. Streaming links do not change startup.
+On macOS, double-clicking **Start FM.command** does the same thing. The
+launcher opens a browser tab and listens on the loopback interface. It
+prefers port 8765 and picks a free port if that one is busy. Keep the
+terminal open while listening. Press **Control+C** to stop the server.
 
-The launcher uses Python 3 to open the site in your browser on a local address.
-Keep Terminal open while listening. Press Control+C in Terminal when finished.
-The built-in songs, artwork and imported audio work without internet access.
+## Make it yours
 
-You can also double-click index.html for offline listening. In that mode the
-bundled recordings use bass, midrange and treble measured ahead of time
-at 25 samples per second and synchronized to playback. Imported files still
-use live analysis where supported. Start the local server for streaming links
-and live Web Audio analysis on all local tracks.
+| Feature | How to use it |
+| --- | --- |
+| Scenes | Click the scene name or press **S**. Switch between a snowy cabin, study rooms, sunny landscapes and cinematic skies. |
+| Music effects | Press **V** to toggle audio-reactive lighting and particles. Press **A** for ASCII art. The system reduced motion setting takes priority. |
+| Study with me | Press **D**, name your task and choose 25/5, 50/10, 90/15 or custom focus and break lengths. A completed round starts a break. Start the next round when ready. |
+| Companions | Press **B** to choose Mochi, Sora or Bean. Drag your pet, click for hearts or double-click the scenery to toss a treat. |
+| Sleep timer | Press **T** to stop the music after a set interval. This timer runs independently of your study session. |
 
-## Saved playlists
+## Music and playlists
 
-Choose **+ Add music → + Add playlist** and enter a name.
+The included playlist starts with **Midnight Cocoa**, followed by **Last Train
+Home**, **Still Water** and **Paper Lanterns**.
 
-- Under Songs, choose audio files, select tracks from the library, or do both.
-- Under Playlist link, paste a Monochrome, Spotify or YouTube Music playlist URL.
-- Select Save playlist, then click its name to play. Saved playlists are in
-  the Add music menu. The playlist icon shows the current queue.
-- Local playlists repeat until you select Return to all songs. Streaming
-  playlists use their own player. Back to chip-3 closes the stream.
-
-Names, links and copies of chosen files are saved in this browser at the
-current site address. Built-in songs and music folder tracks are referenced
-by their local paths. Clearing site data or ending a private window can erase
-saved playlists. Deleting a playlist never removes original files from disk.
-
-## Add music
-
-- Use **+ Add music → Choose audio files** or drop one or more audio files onto the page. These files stay
-  in this browser on the same site address. They return in the local queue
-  on each visit. Manage them in **Add music → Saved audio**. If browser
-  storage is unavailable or full, imports only last for the current tab.
-  The first imported song starts immediately. Browser codec support varies.
-- Click **+ Add music** and paste an open.spotify.com track, album or playlist link, a
-  YouTube Music song or playlist link, or a YouTube video link. Select
-  **Open inside chip-3** and press play in the service's embedded player.
-  Spotify may provide a preview. YouTube Music links use the YouTube player.
-  Use Change link to switch sources. Some items are unavailable for embedding. Streaming requires internet access
-  and connects your browser to the selected service.
-- Streaming uses separate playback controls and ambient scenery. The service
-  players do not provide the audio samples needed by the visualizer.
-  **Back to chip-3** closes the stream and restores your local playlist.
+- **Add files** — Drop audio files onto the page or choose **+ Add music →
+  Choose audio files**. Manage browser copies under **Saved audio**. Supported
+  formats depend on the browser.
+- **Create a playlist** — Choose **+ Add music → + Add playlist**. Name it and
+  select files, choose tracks from the library or paste a supported playlist
+  link. Select the saved name to play it. **Return to all songs** restores the
+  full queue.
+- **Play a stream** — Paste a Monochrome, Spotify or YouTube Music link into
+  **+ Add music** and select **Open inside chip-3**. Availability, sign-in and
+  previews depend on the provider. Embedded players use their own controls.
+  The chip-3 visualizer and lyrics follow audio played by the local player.
+- **Use Monochrome** — Drag the panel by its top bar or resize it from an edge
+  or corner. Double-click empty space on the bar to reset the window.
+  Minimizing leaves the player loaded. Popup-based sign-in may be unavailable.
+- **Scan a local folder** — With the Python server running, put audio files
+  directly in `music/Monochrome/` and select **Refresh playlist** in the music
+  folder menu. Use `Artist - Title.flac` for separate artist and title labels.
+  Reload after removing files.
 
 ## Lyrics
 
-Select **Lyrics** or press L during local playback. Press Escape to return.
-The sunset illustration frames the lyrics. The current line brightens and grows as the song plays. Select a line to jump there, or scroll to browse.
-Automatic scrolling resumes after a short pause.
+Press **L** for the illustrated lyric view. Select a timed line to seek to
+it. Scrolling temporarily pauses automatic centering. Press **Escape** to
+return to the scene.
 
-For Deserve You, opening Lyrics searches LRCLIB. For other local recordings,
-choose Find lyrics to send the title and available artist name to LRCLIB.
-Name imported files in the form Artist - Title.mp3 for better matches.
-Only metadata goes to the search service. Online results depend on availability.
-An instrumental or plain text result has no timing. You can also use Load .lrc
-to attach a local file with [mm:ss.xx] time stamps to the current song.
-Local lyrics are saved in browser storage. Embedded services use their own
-players and do not expose the timing needed for the chip-3 lyric view.
+Use **Import .lrc** with a local file containing `[mm:ss.xx]` timestamps.
+**Find lyrics** searches [LRCLIB](https://lrclib.net/) with the song title
+and available artist name. Matching and timing depend on the recording.
+Instrumentals display an instrumental indicator.
 
-## Study with me
+## Keyboard shortcuts
 
-Press D or select Study with me beneath the clock. Add a task, choose 25/5,
-50/10 or 90/15 minutes, or enter your own focus and break durations. Pause
-and resume with the small button beside the task. Click the task to end the
-session, take an early break or skip a break. A finished focus round starts
-the break automatically. Start each new focus round when you are ready.
-Only completed rounds count toward today's total. Keep the tab open for
-the chime. The music sleep timer works independently.
+| Key | Action | Key | Action |
+| --- | --- | --- | --- |
+| Space | Play or pause | ← / → | Previous or next track |
+| + | Add music | P | Current queue |
+| M | Mute | L | Lyrics |
+| S | Next scene | H | Theme gallery |
+| A | ASCII view | V | Music effects |
+| D | Study timer | T | Sleep timer |
+| B | Pet controls | F | Full screen |
+| ? | All shortcuts | Escape | Close a menu or lyrics |
 
-Press H for a preview gallery of the original themed settings. Cloud post and
-Lantern line use anime-inspired landscapes. Distant orbit, Red static and
-Owl tower take inspiration from science fiction, supernatural mysteries and
-fantasy films. Select Snowfall to return to the classic palette.
+## Privacy and storage
 
-Press B to choose Mochi the cat, Sora the fox or Bean the bunny. Try Follow
-me, Give treat or Take a nap. Drag to reposition your companion. Double-click
-the scenery to throw a treat. Select Hide companion for a quiet screen.
-The same browser and local address can restore the companion choice, current
-study task, timer and daily totals from local storage. End the session to
-clear its saved task. The server prefers port 8765 and falls back to another
-port if it is in use.
+- Imported audio and playlists use IndexedDB. Preferences, the current study
+  task, focus totals, imported lyrics and the last explicitly opened
+  Monochrome link use browser storage. Other pages sharing the same origin
+  can access that storage. Avoid saving sensitive tasks or private links.
+- Storage belongs to the browser profile and site origin. A different port,
+  device or domain has separate data. Private browsing, clearing site data
+  or storage limits can make saved items unavailable. Keep original files.
+- The player reads imported audio locally. Streaming connects your browser
+  to the chosen service. Lyric lookup sends search metadata to LRCLIB.
+  The optional personal opening track can trigger a lookup when you open
+  its lyrics. Local playback and imported LRC files work offline.
+- The Git ignore rules exclude personal music under `music/` except the four
+  numbered MP3s. Review staged files before publishing. Do not place private
+  material in tracked files or use personal recordings to replace those MP3s.
 
-## Scenes and controls
+## GitHub Pages
 
-Click the scene name to select Snowfall, Rainy city, Fireflies, Aurora, Sea
-breeze, Sakura, Wind farm, Sunny study, Night study Library or any of the five themes. The clock uses
-device time. Music effects respond to bass, midrange and high frequencies.
-System reduced motion settings take priority over animation.
+The repository root contains a static website. No build step is required.
 
-| Key | Action |
+1. Push the project to a GitHub repository.
+2. Open **Settings → Pages** and choose **Deploy from a branch**.
+3. Select **main** and **/ (root)**, save and use the site URL shown by GitHub.
+
+GitHub Pages serves the four bundled tracks. Browser imports and saved
+playlists work on the hosted site. The Python folder scanner and optional
+personal opening track are local features. See the
+[GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## Source guide
+
+| Files | Purpose |
 | --- | --- |
-| Space | Play or pause |
-| Left and right | Change track |
-| S | Next scene |
-| A | Toggle ASCII |
-| V | Toggle music effects |
-| + | Add music |
-| P | Playlist |
-| M | Mute |
-| T | Sleep timer |
-| F | Full screen where supported |
-| ? | All shortcuts |
-| Escape | Close a menu |
+| `index.html`, `style.css`, `studio.css` | Layout, artwork and responsive controls |
+| `scenery.js`, `rooms.js`, `themes.js` | Canvas landscapes and animation |
+| `player.js`, `library.js`, `sound.js`, `lyrics.js` | Playback, playlists, audio analysis and lyrics |
+| `focus.js`, `pet.js` | Focus sessions and roaming companions |
+| `serve.py` | Optional local server with audio seeking and folder scanning |
+| `studio/` | Original scores, synthesizer and offline analysis tools |
 
-## Source
-
-The four original MP3s are in music/. The scores and synthesizer live in
-studio/session.cpp. Running sh studio/render.sh with clang++, FFmpeg and
-Python 3 installed overwrites all four MP3s and regenerates levels.js.
-Run python3 studio/levels.py to refresh just the offline audio envelopes.
-
-The scene code is in scenery.js and rooms.js. Player controls, music sources
-and audio analysis live in player.js, library.js and sound.js respectively.
-
-## Monochrome and Brave
-
-Open **Start FM.command** after stopping any older server. Choose **+ Add music → Open Monochrome** to try the official website in a
-panel. Paste a Monochrome link in Add music and select Open inside chip-3.
-Saving a named Monochrome playlist opens it immediately in the same panel.
-Use the house icon to return to Monochrome home. Minimize keeps playback
-loaded. The panel blocks popups and navigation of the parent page. Actions
-that require a separate window, including some sign-in flows, may be unavailable. It remembers the last link explicitly opened in
-chip-3, without tracking navigation inside the frame. You can save a playlist
-link by name through Add playlist.
-
-Drag any edge or corner to resize the Monochrome panel with a mouse or
-trackpad. Drag empty space in the top bar to move it. The circular arrow
-resets size and position. Double-clicking the empty title bar also resets it.
-The browser remembers your last size and position. The other icons open Monochrome home,
-minimize or expand, change the link, and close the player.
-Hover over an icon for its label.
-
-If you run the [official local Monochrome app](https://github.com/monochrome-music/monochrome#self-hosting),
-paste http://localhost:3000 into Add music and click
-Open inside chip-3. Only use this address if you have started Monochrome there.
-Monochrome documents that accounts are unavailable on self-hosted instances.
-
-
-For audio files you have permission to use, save them directly inside
-`SnowfallFM/music/Monochrome`. Click **Refresh playlist** to add new files,
-or reload the page to rebuild the list after moving or deleting files.
-Use `Artist - Title.flac` for separate artist and title labels. The server
-also recognizes MP3, M4A, WAV, OGG, Opus and AAC. Playback depends on browser
-codec support. The folder remains on your Mac and is read each time you start
-the site. The player does not sync your Monochrome account or download its
-catalog. Deserve You remains the first song.
-
-In Brave, open the site controls next to the address and choose Site settings.
-Allow Autoplay and Sound for the local site, then reload. You can also open
-brave://settings/content/autoplay to review the permission.
+To regenerate the four instrumentals, run `sh studio/render.sh` with
+Clang++, FFmpeg and Python 3 installed. This overwrites the four numbered
+MP3s. Run `python3 studio/levels.py` to regenerate just the offline
+audio levels used for synchronized effects when opening the HTML directly.
