@@ -226,8 +226,8 @@ body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
 /* Scale the time, date and dock together, including room for the pixel shadow. */
 .clock{
   --clock-size:clamp(174px,min(24vw,38dvh),290px);
-  --clock-gap:clamp(14px,2.5dvh,24px);
-  --clock-center:27dvh;
+  --clock-gap:clamp(28px,4.5dvh,44px);
+  --clock-center:28dvh;
   gap:var(--clock-gap);
   top:clamp(calc(var(--head-edge) + 14px + var(--half-clock,86px)),
             var(--clock-center),
@@ -238,19 +238,17 @@ body.reading::before{background:#0d0a29a6;backdrop-filter:blur(7px)}
   width:round(nearest,var(--clock-size),29px);
   height:auto;aspect-ratio:29/7;display:block;margin-bottom:5px
 }
-.clock:has(#stage:not([hidden])){--clock-gap:clamp(18px,3dvh,30px)}
 @media(max-width:620px){
   .clock{
     --clock-center:30dvh;
     --clock-size:min(52vw,24dvh,203px);
-    --clock-gap:clamp(12px,2dvh,18px)
+    --clock-gap:clamp(22px,3.6dvh,32px)
   }
-  .clock:has(#stage:not([hidden])){--clock-gap:clamp(16px,2.7dvh,24px)}
 }
 @media(max-height:540px){
-  .clock,.clock:has(#stage:not([hidden])){
+  .clock{
     --clock-size:min(24dvh,40vw);
-    --clock-gap:clamp(9px,2.8dvh,15px);
+    --clock-gap:clamp(12px,4dvh,20px);
     top:calc((var(--head-edge) + 100dvh - var(--bar-edge)) / 2)
   }
 }

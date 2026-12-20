@@ -8,6 +8,7 @@ studio/render
 # Publish only the five selected tracks.
 /music/*
 !/music/deserve-you.m4a
+!/music/deserve-you.mp3
 !/music/0.mp3
 !/music/1.mp3
 !/music/2.mp3

@@ -120,7 +120,20 @@ function progress(){
   $('position').textContent=stamp(music.currentTime);$('duration').textContent=stamp(seek.max);
   seek.setAttribute('aria-valuetext',stamp(music.currentTime)+' of '+stamp(seek.max))
 }
+// Use the same logical track for both encodings and old saved playlists.
+const openingM4a='music/deserve-you.m4a',openingMp3='music/deserve-you.mp3';
+let alternateSource='',requestedPlay=false;
+function retryEncoding(){
+  if(!alternateSource)return false;
+  const next=alternateSource;
+  alternateSource='';
+  const resume=requestedPlay;
+  music.src=next;
+  if(resume)play(true);
+  return true
+}
 function play(opening=false){
+  requestedPlay=true;
   // Start native playback first. A suspended Web Audio context must not silence autoplay.
   if(!opening)startAnalysis();
   const current=music,src=current.src;
@@ -130,8 +143,10 @@ function play(opening=false){
     if(current!==music||src!==music.src||err.name==='AbortError')return;
     button($('play'),'play','Play');
     if(err.name==='NotAllowedError'){
+      requestedPlay=false;
+      $('startHint').textContent=tracks[index].src===openingM4a?'▶ Play Deserve You':'▶ Press play';
       $('startHint').hidden=false
-    }else notice('Cannot play this track. Try another audio format.')
+    }else if(!retryEncoding())notice('Cannot play this track. Check the audio file or connection.')
   })
 }
 function loadTrack(i,start=true,previous=tracks[index]){
@@ -146,13 +161,29 @@ function loadTrack(i,start=true,previous=tracks[index]){
   }
   index=nextIndex;
   $('title').textContent=tracks[index].title;$('artist').textContent=tracks[index].artist||'chip-3';
-  music.src=tracks[index].src;cover();progress();
+  requestedPlay=start;
+  $('startHint').hidden=true;
+  const song=tracks[index];
+  const hosted=location.protocol==='https:'&&!localStation;
+  alternateSource=song.src===openingM4a?(hosted?openingM4a:openingMp3):'';
+  music.src=song.src===openingM4a&&hosted?openingMp3:song.src;
+  cover();progress();
   if(start)play()
 }
 function toggle(){music.paused?play():music.pause()}
 function bindAudio(){
 music.onplay=()=>{$('startHint').hidden=true;button($('play'),'pause','Pause')};
-music.onpause=()=>button($('play'),'play','Play');
+music.onpause=()=>{
+  if(!music.error)requestedPlay=false;
+  button($('play'),'play','Play')
+};
+music.onerror=()=>{
+  if(!music.error||music.error.code===1)return;
+  if(!retryEncoding()){
+    button($('play'),'play','Play');
+    notice('Unable to load '+tracks[index].title+'. Check the audio file or connection.')
+  }
+};
 music.onended=()=>loadTrack(index+1);
 music.ontimeupdate=progress;
 music.onloadedmetadata=()=>{

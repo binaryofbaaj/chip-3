@@ -9,7 +9,7 @@ import re
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = {'music/deserve-you.m4a','index.html','style.css','cat.svg','levels.js','rooms.js','scenery.js',
+ASSETS = {'music/deserve-you.m4a','music/deserve-you.mp3','index.html','style.css','cat.svg','levels.js','rooms.js','scenery.js',
           'themes.png','themes.js','focus.js','pet.js','studio.css','sound.js','player.js','library.js','lyrics.js',*(f'music/{i}.mp3' for i in range(4))}
 
 

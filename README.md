@@ -35,7 +35,7 @@ terminal open while listening. Press **Control+C** to stop the server.
 ## Music and playlists
 
 Every visit starts with **Deserve You** by Justin Bieber selected. The player
-attempts audible playback on page load. If the browser blocks autoplay, press
+tries to play on page load. The hosted site uses MP3 first and falls back to M4A if needed. If the browser blocks autoplay, press
 **Play**. The four instrumentals follow in order — Midnight Cocoa, Last
 Train Home, Still Water and Paper Lanterns.
 
@@ -94,7 +94,7 @@ Instrumentals display an instrumental indicator.
 - The player reads imported audio locally. Streaming connects your browser
   to the chosen service. Lyric lookup sends search metadata to LRCLIB.
   Opening lyrics for Deserve You triggers a lookup. Local playback and imported LRC files work offline.
-- The Git ignore rules exclude personal music under `music/` except the opener
+- The Git ignore rules exclude personal music under `music/` except the two encodings of the opener
   and four numbered MP3s. Review staged files before publishing. Do not place private
   material in tracked files or use personal recordings to replace those MP3s.
 
